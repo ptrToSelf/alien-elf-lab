@@ -25,6 +25,8 @@ sequenceDiagram
     Build->>Build: kdf_key = SHA-256(domain || epoch_id || salt || frame_entropy)
     Build->>ELF: ChaCha20 encrypt .lava_page + msg; store public metadata only
     Build->>Build: Check 0 key bytes & 0 plaintext string in ELF; drop key
+    Build->>ELF: ChaCha20 encrypt .lava_page + msg, store public metadata only
+    Build->>Build: Check 0 key bytes & 0 plaintext string in ELF, drop key
     Run->>ELF: Volatile-read .rodata.lava_meta
     Run->>Oracle: Fetch epoch_id (O_RDONLY|O_NOFOLLOW + fstat size check)
     Run->>Run: Re-derive kdf_key, verify auth_tag (ct_memcmp)
