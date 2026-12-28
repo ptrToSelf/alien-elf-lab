@@ -49,3 +49,6 @@ gcc -O2 -fPIE -pie -fstack-protector-strong -Wl,-z,relro,-z,now -Wall -Wextra
 ```
 
 `make verify` checks `readelf -W -l`/`-d`/`-n` (zero `RWE` segments, `GNU_RELRO`, non-exec `GNU_STACK`, `BIND_NOW`, zero `TEXTREL`, CET `IBT`+`SHSTK`), `objdump -d`, zero leaked key bytes, tamper/eviction failure paths, and local startup latency.
+
+
+Does it contain AI Slop: yes, because i can't keep writing a implementation layers from my brainstorm, and keep them fast to make, this may change soon.
