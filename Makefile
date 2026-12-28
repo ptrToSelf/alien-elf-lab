@@ -1,8 +1,7 @@
 SUBDIRS := \
 	methods/01-cloudflare-lavarand \
 	methods/02-opcode-slicer \
-	methods/03-ptload-invariant-binding \
-	methods/04-composed-hardened
+	methods/03-ptload-invariant-binding
 
 .PHONY: all build verify clean
 
@@ -15,7 +14,6 @@ build:
 
 verify:
 	@for dir in $(SUBDIRS); do \
-		echo "Verifying $$dir"; \
 		$(MAKE) -C $$dir verify || exit 1; \
 	done
 
