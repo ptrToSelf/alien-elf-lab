@@ -52,3 +52,4 @@ gcc -O2 -fPIE -pie -fstack-protector-strong -Wl,-z,relro,-z,now -Wall -Wextra
 
 
 Does it contain AI Slop: yes, because i can't keep writing a implementation layers from my brainstorm, and keep them fast to make, this may change soon.
+Is this actually unique: not sure, quite/maybe yes.
