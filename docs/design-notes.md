@@ -1,14 +1,16 @@
 # Design notes: ideas kept vs dropped
 
+Engineering trade-off log for the ELF/x86-64 protection techniques evaluated on `x86_64` Linux (`gcc 13.3.0`, `glibc 2.39`, `-O2 -fPIE -pie -fstack-protector-strong -Wl,-z,relro,-z,now`, Intel CET `IBT`+`SHSTK`, strict W^X).
+
 ## Overview
 
 ```mermaid
 flowchart TD
     Pool["9 Evaluated ELF / x86-64 Designs"] --> Audit["Tested against objdump -d, glibc 2.39,<br/>PIE/ASLR, CET, full RELRO, strict W^X"]
 
-    Audit --> K1["Kept: PF_W==0 PT_LOAD SHA-256 binding<br/>(methods/03, methods/04)"]
-    Audit --> K2["Kept: Salt-indexed 64x64 B sparse sampling<br/>(methods/01, methods/04)"]
-    Audit --> K3["Kept: Equal-length 74/EB and 0F 84/90 E9<br/>(methods/02, methods/04)"]
+    Audit --> K1["Kept: PF_W==0 PT_LOAD SHA-256 binding<br/>(methods/03)"]
+    Audit --> K2["Kept: Salt-indexed 64x64 B sparse sampling<br/>(methods/01)"]
+    Audit --> K3["Kept: Equal-length 74/EB and 0F 84/90 E9<br/>(methods/02)"]
     Audit --> D1["Deferred: /dev/shm seqlock epoch ring<br/>(C11 -O2 atomic UB, crash hang, 1777 dir risks)"]
     Audit --> R1["Dropped: memfd dual-map RW+RX aliasing<br/>(breaks W^X, PIE RIP-rel, SMC cpuid, memfd_noexec)"]
     Audit --> R2["Dropped: IFUNC (IRELATIVE) + RELRO<br/>(runs before __libc_early_init & GOT relocation)"]
