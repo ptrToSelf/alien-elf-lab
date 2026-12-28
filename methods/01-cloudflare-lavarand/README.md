@@ -23,8 +23,6 @@ sequenceDiagram
 
     Oracle-->>Build: epoch_id frame (full / 64x64 B sparse / 56 B digest)
     Build->>Build: kdf_key = SHA-256(domain || epoch_id || salt || frame_entropy)
-    Build->>ELF: ChaCha20 encrypt .lava_page + msg; store public metadata only
-    Build->>Build: Check 0 key bytes & 0 plaintext string in ELF; drop key
     Build->>ELF: ChaCha20 encrypt .lava_page + msg, store public metadata only
     Build->>Build: Check 0 key bytes & 0 plaintext string in ELF, drop key
     Run->>ELF: Volatile-read .rodata.lava_meta
