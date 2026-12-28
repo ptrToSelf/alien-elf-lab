@@ -5,5 +5,3 @@ frames/
 methods/01-cloudflare-lavarand/hello_*
 methods/02-opcode-slicer/hello_*
 methods/03-ptload-invariant-binding/hello_*
-methods/04-composed-hardened/hello
-methods/04-composed-hardened/hello_*
